@@ -6,9 +6,10 @@ class Befunge93:
     WIDTH = 80
     HEIGHT = 25
 
-    def __init__(self, code, stdin, stdout):
+    def __init__(self, code, stdin, stdout, input_callback=None):
         self.stdin = stdin if stdin is not None else sys.stdin
         self.stdout = stdout if stdout is not None else sys.stdout
+        self.input_callback = input_callback
         self.rng = random.Random()
 
         self.grid = [[ord(" ") for _ in range(self.WIDTH)] for _ in range(self.HEIGHT)]
@@ -51,6 +52,9 @@ class Befunge93:
         self.y = (self.y + self.dy) % self.HEIGHT
 
     def read_int(self):
+        if self.input_callback:
+            self.input_callback()
+
         chars = []
         while True:
             ch = self.stdin.read(1)
@@ -74,6 +78,9 @@ class Befunge93:
         return int("".join(chars))
 
     def read_char(self):
+        if self.input_callback:
+            self.input_callback()
+
         ch = self.stdin.read(1)
         return ord(ch) if ch else -1
 
